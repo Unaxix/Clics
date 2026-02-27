@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Millón Clicker</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #111;
+        color: white;
+    }
+
+    button {
+        padding: 20px 40px;
+        font-size: 24px;
+        cursor: pointer;
+        margin-top: 20px;
+        border: none;
+        border-radius: 10px;
+        background-color: #00c3ff;
+        color: black;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background-color: #00a0d6;
+        transform: scale(1.05);
+    }
+
+    .menu {
+        margin-top: 30px;
+        padding: 15px;
+        background-color: #222;
+        border-radius: 10px;
+        display: inline-block;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎯 1 Millón Clicker</h1>
+
+<h2>Clicks: <span id="clicks">0</span></h2>
+<h3>Millones completados: <span id="millones">0</span></h3>
+
+<button onclick="clickear()">¡CLICK!</button>
+
+<div class="menu">
+    <h3>📊 Estadísticas</h3>
+    <p>Clicks por segundo: <span id="cps">0</span></p>
+    <p>Promedio de velocidad: <span id="promedio">0</span> cps</p>
+</div>
+
+<script>
+let clicks = 0;
+let millones = 0;
+
+let clicksSegundo = 0;
+let historial = [];
+let tiempoInicio = Date.now();
+
+function clickear() {
+    clicks++;
+    clicksSegundo++;
+
+    if (clicks >= 1000000) {
+        clicks = 0;
+        millones++;
+        document.getElementById("millones").textContent = millones;
+    }
+
+    document.getElementById("clicks").textContent = clicks;
+}
+
+// Calcular clicks por segundo
+setInterval(() => {
+    document.getElementById("cps").textContent = clicksSegundo;
+
+    historial.push(clicksSegundo);
+
+    let suma = historial.reduce((a, b) => a + b, 0);
+    let promedio = (suma / historial.length).toFixed(2);
+
+    document.getElementById("promedio").textContent = promedio;
+
+    clicksSegundo = 0;
+}, 1000);
+</script>
+
+</body>
+</html>
